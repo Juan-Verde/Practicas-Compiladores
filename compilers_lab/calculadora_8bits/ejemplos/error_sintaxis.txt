@@ -1,0 +1,9 @@
+{-
+    Error de sintaxis: falta ';' al terminar la asignación de cantidad
+    El compilador informa sobre el delimitador faltante y continua el análisis
+-}
+natural cantidad = 10;
+cantidad = cantidad + 2
+ir FIN;
+cantidad = cantidad - 1;
+FIN:

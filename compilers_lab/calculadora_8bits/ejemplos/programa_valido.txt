@@ -1,0 +1,57 @@
+# Programa válido: demuestra la sintaxis y las operaciones del lenguaje.
+# Los identificadores enteroDato y naturalDato empiezan con palabras reservadas,
+# pero deben reconocerse completos como identificadores.
+natural enteroDato = 21;
+natural naturalDato = 23;
+entero a = -7;
+natural mask = 0x1E;
+natural base = 18;
+natural res;
+natural actual = 12;
+natural limite = 0X2A;
+entero i = -4;
+entero _acc = 0;
+natural INICIO = 0;
+entero reinterpretado;
+entero ambos_signed;
+
+{-
+   Comentario de bloque: se descarta sin afectar las instrucciones.
+   También se comprueba que la ubicación de las líneas se mantenga.
+-}
+
+# INICIO se usa primero como variable y después como etiqueta.
+INICIO = INICIO + 1;
+INICIO:
+
+# La asignación entero <- natural está permitida.
+reinterpretado = limite;
+
+# AND entre dos enteros conserva el tipo entero.
+ambos_signed = a AND i;
+
+# Operación mixta: AND produce natural y luego se suma otro natural.
+res = (a AND mask) + base;
+res = (res OR mask) XOR 0x06;
+
+# Sin espacios alrededor de '-' se reconoce la resta, no un literal negativo.
+enteroDato=enteroDato-2;
+naturalDato=naturalDato-5;
+
+# Se incluyen los seis operadores relacionales.
+si actual == limite ir FIN;
+si actual != limite ir FIN;
+si actual < limite ir FIN;
+si actual <= limite ir FIN;
+si actual > limite ir FIN;
+si actual >= limite ir FIN;
+
+# Ciclo con comparación signed, XOR y salto hacia atrás.
+CICLO:
+si i == 0 ir FIN;
+_acc = (_acc + i) XOR -2;
+i = i + 1;
+ir CICLO;
+
+# FIN se referencia antes de su definición: salto hacia adelante.
+FIN:

@@ -1,0 +1,7 @@
+# Error gramatical: una condición permite una sola comparación relacional.
+# El encadenamiento a < b < c no pertenece a la gramática de condiciones.
+entero a = 10;
+entero b = 4;
+entero c = 2;
+si a < b < c ir FIN;
+FIN:

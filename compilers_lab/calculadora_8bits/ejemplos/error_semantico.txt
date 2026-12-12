@@ -1,0 +1,20 @@
+# Errores semánticos
+entero con_signo = -4;
+natural sin_signo = 12;
+natural salida;
+
+# 1. La suma exige operandos del mismo tipo.
+con_signo = con_signo + sin_signo;
+
+# 2. Se rechaza la asignación natural <- entero.
+salida = con_signo;
+
+# 3. Los literales deben estar dentro del rango de 8 bits.
+natural demasiado_grande = 300;
+entero demasiado_negativo = -200;
+
+# 4. La comparación relacional no permite operandos de tipos distintos.
+si con_signo < sin_signo ir COMPARACION_MIXTA;
+
+# 5. La etiqueta referenciada nunca fue definida
+ir ETIQUETA_INEXISTENTE;
